@@ -12,8 +12,12 @@ cp -avf "/ctx/system_files"/. /
 # List of rpmfusion packages can be found here:
 # https://mirrors.rpmfusion.org/mirrorlist?path=free/fedora/updates/43/x86_64/repoview/index.html&protocol=https&redirect=1
 
-# this installs a package from fedora repos
-dnf5 install -y tmux
+# Packages hop needs: terminal, editor, clipboard tools, and pipx to install hop
+dnf5 install -y kitty neovim wl-clipboard git pipx
+
+# Install hop system-wide so the hop and hopd commands are on every user's PATH
+PIPX_HOME=/usr/lib/pipx PIPX_BIN_DIR=/usr/bin PIPX_MAN_DIR=/usr/share/man PIP_NO_CACHE_DIR=1 \
+  pipx install git+https://github.com/artemave/hop
 
 # Use a COPR Example:
 #
